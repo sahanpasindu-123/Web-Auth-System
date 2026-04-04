@@ -1,25 +1,59 @@
 :root {
-  --page-bg: #f3f4f6;
-  --text-main: #374151;
-  --shadow-soft: 0 20px 48px -28px rgba(59, 130, 246, 0.28);
+  --page-bg: #f8fafc;
+  --text-main: #1e293b;
+  --primary-color: #3b82f6;
+  --error-color: #ef4444;
+  --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-focus: 0 0 0 4px rgba(59, 130, 246, 0.15);
 }
 
 html {
   background: var(--page-bg);
+  height: 100%;
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(59, 130, 246, 0.08), transparent 28%),
-    radial-gradient(circle at top right, rgba(34, 211, 238, 0.1), transparent 24%),
-    linear-gradient(180deg, #f8fafc 0%, #f3f4f6 100%);
+  background: #f1f5f9;
   color: var(--text-main);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
 section {
-  box-shadow: var(--shadow-soft);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  border-radius: 1rem;
+}
+
+input {
+  transition: all 0.2s ease !important;
+}
+
+input:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: var(--shadow-focus) !important;
+}
+
+button {
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+  transition: all 0.2s ease !important;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.3);
+}
+
+[data-error-for] {
+  color: var(--error-color);
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  display: none;
+}
+
+[data-error-for]:not(.hidden) {
+  display: block;
 }
 
 .inline-message {
